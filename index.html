@@ -541,7 +541,7 @@ input[type="date"]::-webkit-calendar-picker-indicator{filter:invert(.8) sepia(.1
 </div>
 </section>
 <script>
-var helpTimer=null,ultimoToqueTempo=0,ultimoToqueElemento=null,confirmacaoPendente=null,ficheirosPendentesDrop=null;
+var helpTimer=null,ultimoToqueTempo=0,ultimoToqueElemento=null,suprimidoClickSinteticoPosToque=false,confirmacaoPendente=null,ficheirosPendentesDrop=null;
 function isDispositivoAppleIOS(){
 var ua=navigator.userAgent||"";
 var isIOSUA=/iPhone|iPad|iPod/i.test(ua);
@@ -760,7 +760,47 @@ var pend=confirmacaoPendente;confirmacaoPendente=null;ficheirosPendentesDrop=nul
 if(pend&&pend.el&&typeof pend.el.focus==="function")setTimeout(function(){pend.el.focus({preventScroll:true});},10);
 });
 function handleTouchTap(e,tema,dataItem,el){
-var agora=Date.now();if(ultimoToqueElemento===el&&(agora-ultimoToqueTempo)<420){e.preventDefault();ultimoToqueTempo=0;ultimoToqueElemento=null;solicitarConfirmacaoPartilha(tema,dataItem,"selecionar",el);}else{ultimoToqueTempo=agora;ultimoToqueElemento=el;}
+selecionarOpcaoUploadVisual(el);
+if(isDispositivoAppleIOS()){
+if(e&&typeof e.preventDefault==="function")e.preventDefault();
+suprimidoClickSinteticoPosToque=true;
+setTimeout(function(){suprimidoClickSinteticoPosToque=false;},450);
+ultimoToqueTempo=0;
+ultimoToqueElemento=null;
+solicitarConfirmacaoPartilha(tema,dataItem,"selecionar",el);
+return;
+}
+var agora=Date.now();
+if(ultimoToqueElemento===el&&(agora-ultimoToqueTempo)<420){
+if(e&&typeof e.preventDefault==="function")e.preventDefault();
+suprimidoClickSinteticoPosToque=true;
+setTimeout(function(){suprimidoClickSinteticoPosToque=false;},450);
+ultimoToqueTempo=0;
+ultimoToqueElemento=null;
+solicitarConfirmacaoPartilha(tema,dataItem,"selecionar",el);
+}else{
+ultimoToqueTempo=agora;
+ultimoToqueElemento=el;
+}
+}
+function handleItemClick(e,tema,dataItem,el){
+if(e&&e.target&&e.target.closest&&e.target.closest("a"))return;
+if(suprimidoClickSinteticoPosToque){
+suprimidoClickSinteticoPosToque=false;
+return;
+}
+selecionarOpcaoUploadVisual(el);
+if(isDispositivoAppleIOS()){
+ultimoToqueTempo=0;
+ultimoToqueElemento=null;
+solicitarConfirmacaoPartilha(tema,dataItem,"selecionar",el);
+}
+}
+function handleItemDblClick(tema,dataItem,el){
+if(isDispositivoAppleIOS())return;
+ultimoToqueTempo=0;
+ultimoToqueElemento=null;
+solicitarConfirmacaoPartilha(tema,dataItem,"selecionar",el);
 }
 function handleTrabalhoKeydown(e,tema,dataItem,el){
 if(isConfirmacaoAberta())return;var itens=getOpcoesTrabalhoUpload(),idx=itens.indexOf(el);
@@ -1693,8 +1733,15 @@ if(!window.isConfirmacaoAberta())window.selecionarOpcaoUploadVisual(div);
 });
 btnPartilhar.addEventListener("click",(ev)=>{
 ev.stopPropagation();
-window.selecionarOpcaoUploadVisual(div);
-window.solicitarConfirmacaoPartilha(nomeTrab,dataTrab,"selecionar",div);
+window.handleItemClick(ev,nomeTrab,dataTrab,div);
+});
+btnPartilhar.addEventListener("dblclick",(ev)=>{
+ev.stopPropagation();
+window.handleItemDblClick(nomeTrab,dataTrab,div);
+});
+btnPartilhar.addEventListener("touchend",(ev)=>{
+ev.stopPropagation();
+window.handleTouchTap(ev,nomeTrab,dataTrab,div);
 });
 div.append(spanData,spanNome,btnPartilhar);
 if(descTrab.trim()){
@@ -1705,8 +1752,8 @@ spanDesc.addEventListener("click",(ev)=>{if(ev.target&&ev.target.closest&&ev.tar
 div.append(spanDesc);
 }
 div.addEventListener("mouseenter",()=>{if(typeof window.onTrabalhoUploadHover==="function")window.onTrabalhoUploadHover(nomeTrab);});
-div.addEventListener("click",()=>{window.selecionarOpcaoUploadVisual(div);});
-div.addEventListener("dblclick",()=>{if(!window.isDispositivoAppleIOS())window.solicitarConfirmacaoPartilha(nomeTrab,dataTrab,"selecionar",div);});
+div.addEventListener("click",(ev)=>window.handleItemClick(ev,nomeTrab,dataTrab,div));
+div.addEventListener("dblclick",()=>window.handleItemDblClick(nomeTrab,dataTrab,div));
 div.addEventListener("touchend",(ev)=>{if(ev.target&&ev.target.closest&&ev.target.closest("a"))return;if(ev.target&&ev.target.closest&&ev.target.closest(".btn-partilhar-item"))return;window.handleTouchTap(ev,nomeTrab,dataTrab,div);});
 div.addEventListener("keydown",(ev)=>window.handleTrabalhoKeydown(ev,nomeTrab,dataTrab,div));
 div.addEventListener("mouseleave",()=>{if(typeof window.onTrabalhoUploadHoverLeave==="function")window.onTrabalhoUploadHoverLeave();});
