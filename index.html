@@ -1,4 +1,3 @@
-<!DOCTYPE html>
 <html lang="pt">
 <head>
 <meta charset="UTF-8">
@@ -60,13 +59,11 @@ body.app-encerrada .hero-banner,body.app-encerrada main,body.app-encerrada #help
 .saida-texto{margin:0 0 1.35rem;font-size:.94rem;color:var(--paper-soft)}
 .section-shell{background:#000000;border:1px solid var(--line);border-radius:10px;overflow:hidden;width:100%;max-width:100%;min-width:0}
 .section-header-btn,.section-header-interativo{appearance:none;-webkit-appearance:none;width:100%;background:#000000!important;background-color:#000000!important;border:0;box-shadow:none;padding:.9rem 1.15rem;display:flex;align-items:center;justify-content:space-between;gap:.75rem;color:var(--brass);text-align:left;cursor:pointer;outline:none}
-.section-header-static{width:100%;background:#000000!important;background-color:#000000!important;border:0;box-shadow:none;padding:.9rem 1.15rem;display:flex;align-items:center;justify-content:space-between;gap:.75rem;color:var(--brass);text-align:left;cursor:default;outline:none}
-.exibe-header-acoes{display:inline-flex;align-items:center;gap:.45rem;margin-left:auto;flex-shrink:0}
-.exibe-header-acoes .btn-modo-projetor,.exibe-header-acoes .btn-modo-miniaturas{margin:0}
-.btn-modo-projetor,.btn-modo-miniaturas{appearance:none;-webkit-appearance:none;background:rgba(212,163,89,.06);color:var(--soft-white);border:1px solid rgba(212,163,89,.28);border-radius:6px;padding:.24rem .6rem;font-family:inherit;font-size:.78rem;font-weight:400;letter-spacing:.03em;line-height:1.2;cursor:pointer;display:inline-flex;align-items:center;gap:.35rem;flex-shrink:0;transition:border-color .15s ease,color .15s ease,background .15s ease}
-.btn-modo-projetor:hover,.btn-modo-projetor:focus-visible,.btn-modo-miniaturas:hover,.btn-modo-miniaturas:focus-visible,.btn-modo-miniaturas.selecionado{border-color:var(--brass-soft);color:var(--paper-strong);background:rgba(212,163,89,.14);outline:none}
-.btn-fechar-miniaturas{appearance:none;-webkit-appearance:none;background:transparent!important;border:0!important;box-shadow:none!important;color:var(--soft-white);padding:.2rem;margin-left:.35rem;border-radius:6px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;flex:0 0 24px;visibility:hidden;pointer-events:none;transition:color .15s ease,transform .15s ease}
-#box-exibe-header.miniaturas-abertas .btn-fechar-miniaturas{visibility:visible;pointer-events:auto}
+.section-header-static{width:100%;background:#000000!important;background-color:#000000!important;border:0;box-shadow:none;padding:.9rem 1.15rem;display:flex;align-items:center;justify-content:space-between;gap:.5rem;color:var(--brass);text-align:left;cursor:default;outline:none;min-width:0}
+.section-header-title-area{display:inline-flex;align-items:center;gap:.55rem;padding-bottom:.12rem;border-bottom:1px solid transparent;transition:border-bottom-color .15s ease;flex:1 1 auto;min-width:0}
+.section-main-title{margin:0;font-family:"Cormorant Garamond",Georgia,serif;font-size:clamp(1.18rem,4.2vw,1.5rem);font-weight:600;color:var(--brass);letter-spacing:.03em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.exibe-header-acoes{display:inline-flex;align-items:center;gap:.35rem;margin-left:auto;flex-shrink:0}
+.btn-modo-projetor,.btn-modo-miniaturas{appearance:none;-webkit-appearance:none;background:rgba(212,163,89,.06);color:var(--soft-white);border:1px solid rgba(212,163,89,.28);border-radius:6px;padding:.22rem .48rem;font-family:inherit;font-size:.74rem;font-weight:400;letter-spacing:.02em;line-height:1.2;cursor:pointer;display:inline-flex;align-items:center;gap:.25rem;flex-shrink:0;white-space:nowrap;transition:border-color .15s ease,color .15s ease,background .15s ease}#box-exibe-header.miniaturas-abertas .btn-fechar-miniaturas{visibility:visible;pointer-events:auto}
 .btn-fechar-miniaturas:hover,.btn-fechar-miniaturas:focus-visible{color:var(--paper-strong);transform:scale(1.06);outline:none}
 .btn-fechar-miniaturas svg{width:16px;height:16px;display:block;fill:none;stroke:currentColor}
 .section-header-btn:hover,.section-header-btn:focus,.section-header-btn:focus-visible,.section-header-btn:active,.section-header-btn.selecionado,.section-header-interativo:hover,.section-header-interativo:focus,.section-header-interativo:focus-visible,.section-header-interativo:active,.section-header-interativo.selecionado{background:#000000!important;background-color:#000000!important;outline:none;box-shadow:none}
