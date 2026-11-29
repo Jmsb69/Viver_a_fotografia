@@ -1,3 +1,4 @@
+<!DOCTYPE html>
 <html lang="pt">
 <head>
 <meta charset="UTF-8">
@@ -31,7 +32,6 @@ body{position:relative;margin:0;min-height:100vh;background-color:#000000;color:
 .hero-banner{position:relative;z-index:2;max-width:1120px;margin:0 auto;padding:1.25rem 1.5rem 1rem}
 .top-auth-bar{position:relative;z-index:4;display:flex;flex-direction:column;align-items:flex-end;gap:.45rem;margin-bottom:.75rem}
 .top-auth-row-top,.top-auth-row-bottom{display:flex;align-items:center;justify-content:flex-end;gap:.55rem;flex-wrap:wrap}
-.hero-label-top{display:block;font-size:.82rem;letter-spacing:.26em;text-transform:uppercase;color:var(--brass);font-weight:400;margin-bottom:.35rem}
 .hero-main-title{margin:0;font-family:"Cormorant Garamond",Georgia,serif;font-size:clamp(2.4rem,6vw,4.2rem);font-weight:400;line-height:1.05;color:var(--paper)}
 .hero-label-bottom{margin:.65rem 0 0;font-size:.98rem;color:var(--paper-soft);max-width:58ch}
 #current-user-display{font-size:.9rem;color:var(--brass);padding:.25rem .45rem}
@@ -63,8 +63,10 @@ body.app-encerrada .hero-banner,body.app-encerrada main,body.app-encerrada #help
 .section-header-title-area{display:inline-flex;align-items:center;gap:.55rem;padding-bottom:.12rem;border-bottom:1px solid transparent;transition:border-bottom-color .15s ease;flex:1 1 auto;min-width:0}
 .section-main-title{margin:0;font-family:"Cormorant Garamond",Georgia,serif;font-size:clamp(1.18rem,4.2vw,1.5rem);font-weight:600;color:var(--brass);letter-spacing:.03em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .exibe-header-acoes{display:inline-flex;align-items:center;gap:.35rem;margin-left:auto;flex-shrink:0}
-.btn-modo-projetor,.btn-modo-miniaturas{appearance:none;-webkit-appearance:none;background:rgba(212,163,89,.06);color:var(--soft-white);border:1px solid rgba(212,163,89,.28);border-radius:6px;padding:.22rem .48rem;font-family:inherit;font-size:.74rem;font-weight:400;letter-spacing:.02em;line-height:1.2;cursor:pointer;display:inline-flex;align-items:center;gap:.25rem;flex-shrink:0;white-space:nowrap;transition:border-color .15s ease,color .15s ease,background .15s ease}#box-exibe-header.miniaturas-abertas .btn-fechar-miniaturas{visibility:visible;pointer-events:auto}
-.btn-fechar-miniaturas:hover,.btn-fechar-miniaturas:focus-visible{color:var(--paper-strong);transform:scale(1.06);outline:none}
+.btn-modo-projetor,.btn-modo-miniaturas{appearance:none;-webkit-appearance:none;background:rgba(212,163,89,.06);color:var(--soft-white);border:1px solid rgba(212,163,89,.28);border-radius:6px;padding:.22rem .48rem;font-family:inherit;font-size:.74rem;font-weight:400;letter-spacing:.02em;line-height:1.2;cursor:pointer;display:inline-flex;align-items:center;gap:.25rem;flex-shrink:0;white-space:nowrap;transition:border-color .15s ease,color .15s ease,background .15s ease}
+.btn-fechar-miniaturas{appearance:none;-webkit-appearance:none;background:var(--bg)!important;background-color:var(--bg)!important;border:1px solid transparent;border-radius:6px;padding:.22rem .38rem;color:var(--soft-white);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;visibility:hidden;pointer-events:none;transition:color .15s ease,transform .15s ease,border-color .15s ease}
+#box-exibe-header.miniaturas-abertas .btn-fechar-miniaturas{visibility:visible;pointer-events:auto}
+.btn-fechar-miniaturas:hover,.btn-fechar-miniaturas:focus-visible,.btn-fechar-miniaturas:active{background:var(--bg)!important;background-color:var(--bg)!important;color:var(--paper-strong);transform:scale(1.06);outline:none}
 .btn-fechar-miniaturas svg{width:16px;height:16px;display:block;fill:none;stroke:currentColor}
 .section-header-btn:hover,.section-header-btn:focus,.section-header-btn:focus-visible,.section-header-btn:active,.section-header-btn.selecionado,.section-header-interativo:hover,.section-header-interativo:focus,.section-header-interativo:focus-visible,.section-header-interativo:active,.section-header-interativo.selecionado{background:#000000!important;background-color:#000000!important;outline:none;box-shadow:none}
 .section-header-title-area{display:inline-flex;align-items:center;gap:.65rem;padding-bottom:.12rem;border-bottom:1px solid transparent;transition:border-bottom-color .15s ease;min-width:0}
@@ -90,13 +92,16 @@ body.app-encerrada .hero-banner,body.app-encerrada main,body.app-encerrada #help
 .btn-ajuda-partilha:hover,.btn-ajuda-partilha:focus-visible,.btn-ajuda-partilha:active,.btn-ajuda-partilha.ativo{border-color:var(--brass-soft);color:var(--paper-strong);background:#12110e;outline:none}
 .btn-ajuda-partilha svg{width:15px;height:15px;display:block;fill:none;stroke:currentColor;flex-shrink:0}
 .trabalhos-curso-lista{display:flex;flex-direction:column;gap:.35rem;width:100%;max-width:100%;min-width:0;max-height:240px;overflow-y:auto;overflow-x:hidden;padding-right:.2rem}
-.trabalho-opcao{display:grid;grid-template-columns:max-content minmax(0,1fr);align-items:baseline;gap:.25rem .85rem;width:100%;max-width:100%;min-width:0;padding:.55rem .75rem;border-radius:6px;border:1px solid transparent;cursor:pointer;color:var(--paper-soft);font-size:.92rem;outline:none}
-.trabalho-opcao:hover,.trabalho-opcao.drag-alvo{border-color:var(--line-hover);background:rgba(212,163,89,.07);color:var(--paper-strong)}
+.trabalho-opcao{position:relative;display:grid;grid-template-columns:max-content minmax(0,1fr);align-items:baseline;gap:.25rem .85rem;width:100%;max-width:100%;min-width:0;padding:.55rem .75rem;border-radius:6px;border:1px solid transparent;cursor:pointer;color:var(--paper-soft);font-size:.92rem;outline:none;transition:border-color .15s ease,background .15s ease,color .15s ease}
+.trabalho-opcao:hover,.trabalho-opcao:focus-within,.trabalho-opcao.drag-alvo{border-color:var(--line-hover);background:rgba(212,163,89,.07);color:var(--paper-strong)}
 .trabalho-opcao.selecionado,.trabalho-opcao.destacado{border-color:var(--brass-soft);background:rgba(212,163,89,.05);color:var(--paper-strong)}
 .trabalho-opcao.atenuado{opacity:.78}
-.browse-data-col{font-size:.82rem;color:var(--muted);white-space:nowrap;min-width:96px}
-.browse-nome-col{text-align:left;width:100%;max-width:100%;min-width:0;overflow-wrap:anywhere;word-break:break-word}
-.trabalho-descricao{grid-column:2;font-size:.82rem;color:var(--muted);line-height:1.4;overflow-wrap:anywhere;word-break:break-word}
+.browse-data-col{position:relative;z-index:1;font-size:.82rem;color:var(--muted);white-space:nowrap;min-width:96px}
+.browse-nome-col{position:relative;z-index:1;text-align:left;width:100%;max-width:100%;min-width:0;overflow-wrap:anywhere;word-break:break-word}
+.trabalho-descricao{position:relative;z-index:1;grid-column:2;font-size:.82rem;color:var(--muted);line-height:1.4;overflow-wrap:anywhere;word-break:break-word}
+.trabalho-descricao a{position:relative;z-index:2}
+.btn-partilhar-item{position:absolute;inset:0;z-index:1;width:100%;height:100%;margin:0;padding:0;background:transparent!important;background-color:transparent!important;border:0!important;border-radius:6px;box-shadow:none!important;color:transparent;font-size:0;line-height:0;cursor:pointer;appearance:none;-webkit-appearance:none;outline:none}
+.btn-partilhar-item:focus,.btn-partilhar-item:focus-visible,.btn-partilhar-item:hover,.btn-partilhar-item:active{background:transparent!important;background-color:transparent!important;border:0!important;box-shadow:none!important;outline:none}
 .descricao-link{color:var(--brass);text-decoration:underline;cursor:pointer}
 .descricao-link:hover{color:var(--paper-strong)}
 .upload-contador-bar{display:none;flex-wrap:wrap;align-items:center;gap:.35rem;margin-top:.85rem;padding:.55rem .75rem;border-radius:6px;border:1px solid var(--line);font-size:.86rem;color:var(--paper-soft);width:100%;max-width:100%}
@@ -245,7 +250,6 @@ input[type="date"]::-webkit-calendar-picker-indicator{filter:invert(.8) sepia(.1
 </div>
 <div class="viver-fotografia-box">
 <img class="capa-jpg" src="./capa.jpg" alt="Capa Viver a Fotografia">
-<span class="hero-label-top">ÁLBUM</span>
 <h1 class="hero-main-title">Viver a Fotografia</h1>
 <p class="hero-label-bottom">Cataloga as tuas fotografias associadas a uma Aula, Tema ou Trabalho.</p>
 </div>
@@ -299,12 +303,7 @@ input[type="date"]::-webkit-calendar-picker-indicator{filter:invert(.8) sepia(.1
 <button class="btn-ajuda-partilha" id="btn-ajuda-partilha" type="button" aria-label="Ajuda sobre como partilhar fotografias" onclick="toggleHelpBotaoPartilha(event,this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg><span>Ajuda</span></button>
 </div>
 <div class="trabalhos-curso-lista" id="trabalho-curso-container" role="listbox" aria-label="Aula, Tema ou Trabalho"></div>
-<div id="ios-upload-acao" style="display:none;margin-top:.75rem;align-items:center;gap:.65rem;flex-wrap:wrap;">
-<label for="ficheiro" class="btn" style="position:relative;overflow:hidden;cursor:pointer;">
-📷 Tirar ou Escolher Fotografia
-<input id="ficheiro" type="file" accept="image/*" style="position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;font-size:16px;">
-</label>
-</div>
+<input id="ficheiro" type="file" accept="image/*" multiple style="display:none;">
 <input type="hidden" id="upload-trabalho-val" value="">
 <div class="upload-contador-bar" id="upload-contador-bar" aria-live="polite">
 <span class="upload-contador-texto-fixo">Tens</span><strong class="upload-contador-numero" id="upload-contador-atual">0</strong>
@@ -342,7 +341,7 @@ input[type="date"]::-webkit-calendar-picker-indicator{filter:invert(.8) sepia(.1
 <span class="filtro-icone-svg" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><polygon points="3 5 21 5 14 13 14 19 10 21 10 13 3 5"/></svg></span>
 <h3 class="submenu-title" id="titulo-filtros-janela">Filtros Ativos</h3>
 </span>
-<span class="count" id="contador">vizualiza <strong class="count-var">0</strong> fotografias de um total de <strong class="count-var">0</strong> .</span>
+<span class="count" id="contador">visualiza <strong class="count-var">0</strong> fotografias de um total de <strong class="count-var">0</strong> .</span>
 </span>
 <div style="display:flex;align-items:center;gap:.65rem;margin-left:auto;flex-shrink:0;">
 <span class="win-control-zone" title="Abrir / Fechar filtros"><span class="win-symbol" id="sym-box-filtros"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3h3v3M13 3L9 7M6 13H3v-3M3 13l4-4"/></svg></span></span>
@@ -389,7 +388,7 @@ input[type="date"]::-webkit-calendar-picker-indicator{filter:invert(.8) sepia(.1
 </div>
 </section>
 </main>
-<div id="help-balao-flutuante"><span class="help-cabecalho-linha">... escolhendo na lista o destino das fotografias.</span><span class="help-linha-pc">no PC : <svg class="help-setas-finas" viewBox="0 0 14 16" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 1.5v13M4.8 3.7L7 1.5l2.2 2.2M4.8 12.3L7 14.5l2.2-2.2"/></svg> posicionar + &lt;enter&gt;  ou  &lt;duplo click&gt;</span><span class="help-linha-telemovel">no telemóvel : &lt;duplo toque&gt;</span><span class="help-linha-ambos">em ambos : &lt;arrastar ficheiro(s) e largar&gt;</span></div>
+<div id="help-balao-flutuante"><span class="help-cabecalho-linha">... da lista abaixo , para o associar à(s) fotografia(s)</span><span class="help-linha-pc">no PC : <svg class="help-setas-finas" viewBox="0 0 14 16" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 1.5v13M4.8 3.7L7 1.5l2.2 2.2M4.8 12.3L7 14.5l2.2-2.2"/></svg> posicionar + &lt;enter&gt;  ou  &lt;duplo click&gt;</span><span class="help-linha-telemovel">no telemóvel : &lt;duplo toque&gt;</span><span class="help-linha-ambos">em ambos : &lt;arrastar ficheiro(s) e largar&gt;</span></div>
 
 <div class="confirm-overlay" id="confirm-modal" role="dialog" aria-modal="true" aria-labelledby="confirm-titulo-texto">
 <div class="confirm-box">
@@ -545,11 +544,7 @@ var isIOSUA=/iPhone|iPad|iPod/i.test(ua);
 var isIPadOS=navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1;
 return isIOSUA||isIPadOS;
 }
-function aplicarModoUploadIOS(){
-var box=document.getElementById("ios-upload-acao");
-if(!box)return;
-box.style.display=isDispositivoAppleIOS()?"flex":"none";
-}
+function aplicarModoUploadIOS(){}
 function svgSetasObliquas(){
 return '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3h3v3M13 3L9 7M6 13H3v-3M3 13l4-4"/></svg>';
 }
@@ -761,7 +756,6 @@ var pend=confirmacaoPendente;confirmacaoPendente=null;ficheirosPendentesDrop=nul
 if(pend&&pend.el&&typeof pend.el.focus==="function")setTimeout(function(){pend.el.focus({preventScroll:true});},10);
 });
 function handleTouchTap(e,tema,dataItem,el){
-if(isDispositivoAppleIOS()){selecionarOpcaoUploadVisual(el);return;}
 var agora=Date.now();if(ultimoToqueElemento===el&&(agora-ultimoToqueTempo)<420){e.preventDefault();ultimoToqueTempo=0;ultimoToqueElemento=null;solicitarConfirmacaoPartilha(tema,dataItem,"selecionar",el);}else{ultimoToqueTempo=agora;ultimoToqueElemento=el;}
 }
 function handleTrabalhoKeydown(e,tema,dataItem,el){
@@ -791,6 +785,32 @@ const supabase=createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
 
 let usuarioAtual=null,utilizadorInativoPendente=null,pendenteAposLoginCallback=null,cacheutilizadores=[],cacheTrabalhos=[],cacheFotos=[],fotosFiltradas=[],indice=0,temporizador=null,emPausa=true,modoNovoUserAtivo=false,modoNovoTrabAtivo=false,filtroInicialAplicado=false,modoMiniaturasAtivo=false;
 let estadoInicialUserForm={nome:"",coduser:"",pw:"",email:"",tel:""},estadoInicialTrabForm={nome:"",data:"",limite:10,ativo:true,descricao:""},contadorRequestSeq=0,resolverAlertaOk=null;
+const blobUrlsAtivos=new Set();
+
+function registarBlobUrl(url){
+if(typeof url==="string"&&url.startsWith("blob:")){
+blobUrlsAtivos.add(url);
+}
+return url;
+}
+
+function revogarBlobUrlsNaoUtilizados(urlsEmUso){
+const ativos=urlsEmUso instanceof Set?urlsEmUso:new Set();
+blobUrlsAtivos.forEach((url)=>{
+if(!ativos.has(url)){
+try{URL.revokeObjectURL(url);}catch(_){}
+blobUrlsAtivos.delete(url);
+}
+});
+}
+
+function recolherUrlsEmUso(){
+const urls=new Set();
+cacheFotos.forEach((f)=>{if(f&&f.url)urls.add(f.url);});
+if(slide&&slide.currentSrc)urls.add(slide.currentSrc);
+if(slide&&slide.getAttribute("src"))urls.add(slide.getAttribute("src"));
+return urls;
+}
 
 const textEncoderUtf8=new TextEncoder();
 function contarBytesUtf8(str){
@@ -882,7 +902,7 @@ oculta:Boolean(r.oculta)
 store.put(limpo);
 });
 tx.oncomplete=()=>resolve();
-tx.onerror=()=>reject(req.error);
+tx.onerror=()=>reject(tx.error);
 });
 }catch(_){}
 }
@@ -896,14 +916,14 @@ const tx=db.transaction(STORE_FOTOS,"readwrite");
 const store=tx.objectStore(STORE_FOTOS);
 paths.forEach(p=>store.delete(p));
 tx.oncomplete=()=>resolve();
-tx.onerror=()=>reject(req.error);
+tx.onerror=()=>reject(tx.error);
 });
 }catch(_){}
 }
 
 function hidratarUrlVisualFoto(reg){
 if(reg&&reg.blob instanceof Blob){
-return URL.createObjectURL(reg.blob);
+return registarBlobUrl(URL.createObjectURL(reg.blob));
 }
 return reg?.url||"";
 }
@@ -947,6 +967,7 @@ if(boxExibeHeader){
 boxExibeHeader.classList.toggle("miniaturas-abertas",modoMiniaturasAtivo);
 }
 if(btnFecharMiniaturas){
+btnFecharMiniaturas.style.backgroundColor="#000000";
 btnFecharMiniaturas.style.visibility=modoMiniaturasAtivo?"visible":"hidden";
 btnFecharMiniaturas.style.pointerEvents=modoMiniaturasAtivo?"auto":"none";
 }
@@ -982,6 +1003,7 @@ alternarModoMiniaturas();
 
 if(btnFecharMiniaturas){
 btnFecharMiniaturas.innerHTML=window.svgSetasFechar();
+btnFecharMiniaturas.style.backgroundColor="#000000";
 btnFecharMiniaturas.addEventListener("click",(e)=>{
 e.stopPropagation();
 setModoMiniaturasAberta(false);
@@ -990,7 +1012,7 @@ setModoMiniaturasAberta(false);
 
 function atualizarContadorFiltro(filtradasCount,totalCount){
 if(!contador)return;
-contador.innerHTML=`vizualiza <strong class="count-var">${filtradasCount}</strong> fotografias de um total de <strong class="count-var">${totalCount}</strong> .`;
+contador.innerHTML=`visualiza <strong class="count-var">${filtradasCount}</strong> fotografias de um total de <strong class="count-var">${totalCount}</strong> .`;
 }
 
 function getCod(u){return u?(u.coduser||u.CodUser||u.id||""):"";}
@@ -1573,7 +1595,13 @@ abrirEcraRegistoUtilizadorEspecifico(null);
 
 async function carregarBrowseTrabalhosAdmin(){
 const {data}=await supabase.from("trabalhos_de_fotografia").select("*");
-cacheTrabalhos=data||[];
+cacheTrabalhos=[...(data||[])].sort((a,b)=>{
+const diffData=parseDataTrabalhoTimestamp(b)-parseDataTrabalhoTimestamp(a);
+if(diffData!==0)return diffData;
+const dataCmp=String(getTrabData(b)||"").localeCompare(String(getTrabData(a)||""),"pt");
+if(dataCmp!==0)return dataCmp;
+return getTrabNome(a).localeCompare(getTrabNome(b),"pt",{sensitivity:"base"});
+});
 if(btnNovoTrabModo)btnNovoTrabModo.style.display="none";
 adminTrabBrowseWrapper.style.display="block";adminTrabBrowseContainer.style.display="block";adminTrabBrowseContainer.innerHTML="";
 const itemCriar=document.createElement("div");itemCriar.className="config-browse-item";itemCriar.tabIndex=0;itemCriar.setAttribute("role","option");itemCriar.setAttribute("data-id","__CRIAR_NOVO_TRABALHO__");itemCriar.textContent="< Criar Nova Aula,Tema ou Trabalho>";
@@ -1652,7 +1680,19 @@ if(idx===0){div.classList.add("destacado","selecionado");div.setAttribute("aria-
 else{div.classList.add("atenuado");div.setAttribute("aria-selected","false");}
 const spanData=document.createElement("span");spanData.className="browse-data-col";spanData.textContent=dataTrab;
 const spanNome=document.createElement("span");spanNome.className="browse-nome-col";spanNome.textContent=nomeTrab;
-div.append(spanData,spanNome);
+const btnPartilhar=document.createElement("button");
+btnPartilhar.type="button";
+btnPartilhar.className="btn-partilhar-item";
+btnPartilhar.setAttribute("aria-label",`Partilhar fotografias em ${nomeTrab}`);
+btnPartilhar.addEventListener("focus",()=>{
+if(!window.isConfirmacaoAberta())window.selecionarOpcaoUploadVisual(div);
+});
+btnPartilhar.addEventListener("click",(ev)=>{
+ev.stopPropagation();
+window.selecionarOpcaoUploadVisual(div);
+window.solicitarConfirmacaoPartilha(nomeTrab,dataTrab,"selecionar",div);
+});
+div.append(spanData,spanNome,btnPartilhar);
 if(descTrab.trim()){
 const spanDesc=document.createElement("div");
 spanDesc.className="trabalho-descricao";
@@ -1663,7 +1703,7 @@ div.append(spanDesc);
 div.addEventListener("mouseenter",()=>{if(typeof window.onTrabalhoUploadHover==="function")window.onTrabalhoUploadHover(nomeTrab);});
 div.addEventListener("click",()=>{window.selecionarOpcaoUploadVisual(div);});
 div.addEventListener("dblclick",()=>{if(!window.isDispositivoAppleIOS())window.solicitarConfirmacaoPartilha(nomeTrab,dataTrab,"selecionar",div);});
-div.addEventListener("touchend",(ev)=>{if(ev.target&&ev.target.closest&&ev.target.closest("a"))return;window.handleTouchTap(ev,nomeTrab,dataTrab,div);});
+div.addEventListener("touchend",(ev)=>{if(ev.target&&ev.target.closest&&ev.target.closest("a"))return;if(ev.target&&ev.target.closest&&ev.target.closest(".btn-partilhar-item"))return;window.handleTouchTap(ev,nomeTrab,dataTrab,div);});
 div.addEventListener("keydown",(ev)=>window.handleTrabalhoKeydown(ev,nomeTrab,dataTrab,div));
 div.addEventListener("mouseleave",()=>{if(typeof window.onTrabalhoUploadHoverLeave==="function")window.onTrabalhoUploadHoverLeave();});
 div.addEventListener("blur",()=>{if(typeof window.onTrabalhoUploadHoverLeave==="function")window.onTrabalhoUploadHoverLeave();});
@@ -1701,12 +1741,12 @@ function montarFiltrosTrabalhos(){
 const checkAll=document.getElementById("check-all-trabalhos"),linhaAllTrab=document.getElementById("linha-all-trabalhos");
 const container=document.getElementById("list-trabalhos-checkboxes");container.innerHTML="";
 const ordenados=getTrabalhosOrdenadosParaFiltro();
-const nomesDoisPrimeiros=new Set(ordenados.slice(0,2).map(t=>getTrabNome(t).trim().toLowerCase()));
-const marcarDoisPrimeiros=!filtroInicialAplicado&&nomesDoisPrimeiros.size>0;
+const existeEntrada1=ordenados.length>0;
+const marcarEntrada1=!filtroInicialAplicado&&existeEntrada1;
 
-ordenados.forEach(t=>{
+ordenados.forEach((t,idx)=>{
 const nomeTrab=getTrabNome(t),divLinha=document.createElement("div");
-const deveMarcar=marcarDoisPrimeiros&&nomesDoisPrimeiros.has(nomeTrab.trim().toLowerCase());
+const deveMarcar=marcarEntrada1&&idx===0;
 divLinha.className="browse-linha-opcao"+(deveMarcar?" selecionado":"");
 const checkboxId=`trab-chk-${Math.random().toString(36).substring(2,9)}`;
 divLinha.innerHTML=`<input type="checkbox" class="filtro-trab-item" id="${checkboxId}" value="${nomeTrab}"${deveMarcar?" checked":""}><label for="${checkboxId}" style="cursor:pointer;width:100%;margin:0;font-weight:300;">${nomeTrab}</label>`;
@@ -1715,8 +1755,9 @@ cb.addEventListener("change",()=>{
 filtroInicialAplicado=true;
 divLinha.classList.toggle("selecionado",cb.checked);
 const anyChecked=Array.from(document.querySelectorAll(".filtro-trab-item")).some(i=>i.checked);
-document.getElementById("check-all-trabalhos").checked=!anyChecked;
-linhaAllTrab.classList.toggle("selecionado",!anyChecked);aplicarFiltrosEGeral();
+if(checkAll)checkAll.checked=!anyChecked;
+if(linhaAllTrab)linhaAllTrab.classList.toggle("selecionado",!anyChecked);
+aplicarFiltrosEGeral();
 });
 container.append(divLinha);
 });
@@ -1727,8 +1768,16 @@ checkAll.checked=!anyInitiallyChecked;
 if(linhaAllTrab)linhaAllTrab.classList.toggle("selecionado",!anyInitiallyChecked);
 checkAll.addEventListener("change",()=>{
 filtroInicialAplicado=true;
-if(checkAll.checked){linhaAllTrab.classList.add("selecionado");document.querySelectorAll(".filtro-trab-item").forEach(cb=>{cb.checked=false;cb.closest(".browse-linha-opcao").classList.remove("selecionado");});}
-else linhaAllTrab.classList.remove("selecionado");
+if(checkAll.checked){
+if(linhaAllTrab)linhaAllTrab.classList.add("selecionado");
+document.querySelectorAll(".filtro-trab-item").forEach(cb=>{
+cb.checked=false;
+const linha=cb.closest(".browse-linha-opcao");
+if(linha)linha.classList.remove("selecionado");
+});
+}else if(linhaAllTrab){
+linhaAllTrab.classList.remove("selecionado");
+}
 aplicarFiltrosEGeral();
 });
 }
@@ -1766,19 +1815,18 @@ filtroInicialAplicado=true;
 document.getElementById("filter-data-inicio").value="";document.getElementById("filter-data-fim").value="";
 
 const itensTrab=Array.from(document.querySelectorAll(".filtro-trab-item"));
-const indicesAlvo=[0,1].filter(idx=>idx<itensTrab.length);
+const existeEntrada1=itensTrab.length>0;
 
 itensTrab.forEach((cb,idx)=>{
-const marcar=indicesAlvo.includes(idx);
+const marcar=existeEntrada1&&idx===0;
 cb.checked=marcar;
 const linha=cb.closest(".browse-linha-opcao");
 if(linha)linha.classList.toggle("selecionado",marcar);
 });
 
-const algumTrabMarcado=itensTrab.some(cb=>cb.checked);
 const ct=document.getElementById("check-all-trabalhos"),lt=document.getElementById("linha-all-trabalhos");
-if(ct)ct.checked=!algumTrabMarcado;
-if(lt)lt.classList.toggle("selecionado",!algumTrabMarcado);
+if(ct)ct.checked=!existeEntrada1;
+if(lt)lt.classList.toggle("selecionado",!existeEntrada1);
 
 const cu=document.getElementById("check-all-utilizadores"),lu=document.getElementById("linha-all-utilizadores");
 if(cu)cu.checked=true;if(lu)lu.classList.add("selecionado");
@@ -1818,7 +1866,10 @@ supabase.storage.from(BUCKET).list("",{limit:500})
 ]);
 
 const mapaDb={};
-(dbFotos||[]).forEach(f=>{mapaDb[f.file_name||f.caminho||f.url||f.File_Name||""]=f;});
+(dbFotos||[]).forEach(f=>{
+const chave=(f.file_name||f.File_Name||f.caminho||"").trim();
+if(chave)mapaDb[chave]=f;
+});
 
 const itensValidosStorage=(storageFiles||[]).filter(item=>{
 if(!item?.name||item.name.startsWith("."))return false;
@@ -1890,6 +1941,7 @@ await gravarFotosCacheLocal(paraPersistir);
 
 cacheFotos=resultadoFinal;
 aplicarFiltrosEGeral();
+revogarBlobUrlsNaoUtilizados(recolherUrlsEmUso());
 if(usuarioAtual&&uploadTrabalhoVal.value)atualizarContadorUploadAtual(uploadTrabalhoVal.value);
 }
 
@@ -2122,7 +2174,7 @@ async function abrirVisualizadorParado(i=0){
 if(fotosFiltradas.length===0)return;emPausa=true;atualizarBotaoPausa();parar();projetor.classList.add("aberto");mostrar(i);
 try{await projetor.requestFullscreen();}catch{}
 }
-async function fecharProjetor(){parar();projetor.classList.remove("aberto");slide.removeAttribute("src");if(document.fullscreenElement)await document.exitFullscreen();window.forcarRepinturaCabecalho();}
+async function fecharProjetor(){parar();projetor.classList.remove("aberto");slide.removeAttribute("src");revogarBlobUrlsNaoUtilizados(recolherUrlsEmUso());if(document.fullscreenElement)await document.exitFullscreen();window.forcarRepinturaCabecalho();}
 
 ficheiro.addEventListener("change",(e)=>{
 const files=e.target.files?Array.from(e.target.files):[];
@@ -2141,7 +2193,7 @@ document.getElementById("btn-arrow-prev").addEventListener("click",navegarAnteri
 document.getElementById("btn-arrow-next").addEventListener("click",navegarSeguinte);
 document.getElementById("sair").addEventListener("click",fecharProjetor);
 pausaBtn.addEventListener("click",()=>{emPausa=!emPausa;atualizarBotaoPausa();if(emPausa)parar();else retomar();});
-document.addEventListener("fullscreenchange",()=>{if(!document.fullscreenElement&&projetor.classList.contains("aberto")){parar();projetor.classList.remove("aberto");slide.removeAttribute("src");window.forcarRepinturaCabecalho();}});
+document.addEventListener("fullscreenchange",()=>{if(!document.fullscreenElement&&projetor.classList.contains("aberto")){parar();projetor.classList.remove("aberto");slide.removeAttribute("src");revogarBlobUrlsNaoUtilizados(recolherUrlsEmUso());window.forcarRepinturaCabecalho();}});
 document.addEventListener("keydown",(evento)=>{
 if(!projetor.classList.contains("aberto"))return;
 if(evento.key==="ArrowRight")navegarSeguinte();
